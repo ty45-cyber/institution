@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privara — Institutional Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080a0f;
+      --bg1: #0d1117;
+      --bg2: #131920;
+      --accent: #00e5c8;
+      --accent2: #7b61ff;
+      --text0: #f0f4f8;
+      --text1: #8b9bb0;
+      --text2: #4a5568;
+      --border: #1e2d40;
+      --danger: #ff4d6d;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text0);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+    h1, h2, h3 { font-family: 'Syne', sans-serif; letter-spacing: -0.02em; }
+    a { color: var(--accent); }
+
+    .cover {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3rem;
+      margin-bottom: 3rem;
+    }
+    .cover-tag {
+      font-size: 0.68rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cover-tag::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.05;
+      background: linear-gradient(135deg, var(--text0), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+    }
+    .cover-sub {
+      font-size: 1rem;
+      color: var(--text1);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .cover-meta {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .meta-label { font-size: 0.62rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.1em; }
+    .meta-val { font-size: 0.82rem; color: var(--text0); }
+
+    section { margin-bottom: 3rem; }
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text0);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 1.5rem 0 0.75rem;
+    }
+    p { color: var(--text1); margin-bottom: 1rem; }
+    p strong { color: var(--text0); }
+
+    .callout {
+      background: var(--bg1);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout p { margin: 0; font-size: 0.85rem; }
+
+    .danger-callout {
+      background: var(--bg1);
+      border-left: 3px solid var(--danger);
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .danger-callout p { margin: 0; color: var(--text1); font-size: 0.85rem; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.82rem;
+    }
+    th {
+      text-align: left;
+      font-size: 0.65rem;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text1);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { color: var(--text0); font-weight: 500; }
+    .tag-yes { color: #00e599; }
+    .tag-no  { color: var(--danger); }
+    .tag-partial { color: #ffaa00; }
+
+    .arch-block {
+      background: var(--bg1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text1);
+      line-height: 1.8;
+      margin: 1.5rem 0;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .roadmap-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .roadmap-item:last-child { border-bottom: none; }
+    .wave-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent2);
+      background: #7b61ff15;
+      border: 1px solid #7b61ff25;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      text-align: center;
+      height: fit-content;
+    }
+    .wave-content h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .wave-content p {
+      font-size: 0.78rem;
+      margin: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      margin-top: 4rem;
+      font-size: 0.72rem;
+      color: var(--text2);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: var(--accent2); text-decoration: none; font-size: 0.72rem; }
+  </style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-tag">Technical Brief — Confidential Infrastructure</div>
+  <h1>Privara</h1>
+  <p class="cover-sub">
+    A privacy-preserving infrastructure layer for confidential payroll settlement,
+    coercion-resistant governance, and selective regulatory transparency —
+    built on Fhenix CoFHE with an encrypted intent queue modeled on
+    the AVS operator pattern.
+  </p>
+  <div class="cover-meta">
+    <div class="meta-item">
+      <span class="meta-label">Privacy Stage</span>
+      <span class="meta-val" style="color:var(--accent)">Stage 3 — FHE</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Network</span>
+      <span class="meta-val">Fhenix CoFHE / Arbitrum Sepolia</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Backend</span>
+      <span class="meta-val">Rust + Axum + SQLx + MySQL</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Buildathon</span>
+      <span class="meta-val">Fhenix Privacy-by-Design — Akindo</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Version</span>
+      <span class="meta-val">Wave 1 — May 2026</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>The Problem Fhenix Was Built to Solve</h2>
+  <p>
+    In late 2024, JP Morgan's Kinexys division published a white paper on KYC
+    requirements for tokenized asset markets. They selected five technical platforms
+    to implement privacy-preserving proofs of concept. <strong>Fhenix was one of
+    the five.</strong> The conclusion was direct: the barrier to institutional
+    tokenization at scale is not technical complexity — it is privacy.
+  </p>
+  <div class="callout">
+    <p>
+      <strong>"Solutions must bridge traditional trust mechanisms with new digital
+      frameworks that incentivize participation across the ecosystem."</strong><br/>
+      — JP Morgan KYC Whitepaper, Tokenized Asset Markets, 2024
+    </p>
+  </div>
+  <p>
+    The same barrier applies to organizational payroll, DAO governance, and
+    B2B settlement. Every existing system forces a choice:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>System</th>
+        <th>Private</th>
+        <th>Compliant</th>
+        <th>Verifiable</th>
+        <th>Scalable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Traditional bank wire</td>
+        <td class="tag-yes">✓</td>
+        <td class="tag-yes">✓</td>
+        <td class="tag-no">✗</td>
+        <td class="tag-partial">~</td>
+      </tr>
+      <tr>
+        <td>Public blockchain</td>
+        <td class="tag-no">✗</td>
+        <td class="tag-no">✗</td>
+        <td class="tag-yes">✓</td>
+        <td class="tag-yes">✓</td>
+      </tr>
+      <tr>
+        <td>ZK rollup</td>
+        <td class="tag-partial">~</td>
+        <td class="tag-partial">~</td>
+        <td class="tag-yes">✓</td>
+        <td class="tag-partial">~</td>
+      </tr>
+      <tr>
+        <td>TEE-based systems</td>
+        <td class="tag-partial">~</td>
+        <td class="tag-partial">~</td>
+        <td class="tag-partial">~</td>
+        <td class="tag-yes">✓</td>
+      </tr>
+      <tr>
+        <td style="color:var(--accent)">Privara on CoFHE</td>
+        <td class="tag-yes">✓</td>
+        <td class="tag-yes">✓</td>
+        <td class="tag-yes">✓</td>
+        <td class="tag-yes">✓</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Architecture</h2>
+  <p>
+    Privara implements a three-layer privacy stack. Each layer provides independent
+    security guarantees. Compromise of any one layer does not expose the others.
+  </p>
+
+  <div class="arch-block">┌─────────────────────────────────────────────────────────────────────┐
+│  LAYER 3 — CLIENT (Browser / Mobile)                                │
+│                                                                     │
+│  cofhejs.encrypt(Encryptable.uint128(amount))                       │
+│  cofhejs.encrypt(Encryptable.uint8(vote))                           │
+│  cofhejs.createPermit() → scoped, time-limited access token         │
+│                                                                     │
+│  Plaintext NEVER leaves the browser. Encrypted before network.      │
+└──────────────────────────┬──────────────────────────────────────────┘
+                           │ ciphertext only
+                           ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│  LAYER 2 — FHENIX CoFHE (Arbitrum Sepolia)                          │
+│                                                                     │
+│  PrivaraPayroll.sol      euint128 amountEnc (per-payee permit gate) │
+│  PrivaraGovernance.sol   euint8 homomorphic vote accumulation        │
+│  PrivaraIntentQueue.sol  encrypted intent queue + AVS batch ops     │
+│  PrivaraAudit.sol        FHE aggregate metrics (selective reveal)   │
+│  PrivaraUSD.sol          FHERC20 private settlement token           │
+│                                                                     │
+│  Individual values: permanently sealed                              │
+│  Aggregate metrics: selectively revealed to authorized auditors     │
+└──────────────────────────┬──────────────────────────────────────────┘
+                           │ tx hash + event log
+                           ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│  LAYER 1 — RUST BACKEND (Axum + MySQL)                              │
+│                                                                     │
+│  AES-256-GCM field encryption (domain-separated per field type)     │
+│  SHA-256 Merkle tree over entry IDs (set membership proof)          │
+│  Intent processor (AVS relay pattern — 30s batch cycle)             │
+│  JWT auth (org-scoped, 12hr, HMAC-SHA256)                           │
+│  Audit report engine (signed aggregate + Merkle commitment)         │
+│  Fhenix RPC client (tx verification, block polling, balance)        │
+└─────────────────────────────────────────────────────────────────────┘</div>
+
+  <h3>The Intent Queue — AVS Operator Pattern</h3>
+  <p>
+    Privara's <strong>PrivaraIntentQueue.sol</strong> implements the encrypted intent
+    model first documented publicly by AlphaEngine on Fhenix's blog. Disbursement
+    intents are submitted encrypted, queued on-chain in FIFO order, and processed
+    in batches by an authorized operator committee using scoped permit-based
+    decryption. No plaintext amount is ever visible during this process.
+  </p>
+  <p>
+    The operator committee maps directly to the EigenLayer AVS model:
+    in the grant demo, the operator is the admin wallet. In production,
+    it is a slashable restaked operator set providing cryptoeconomic guarantees
+    on batch correctness.
+  </p>
+
+  <h3>Selective Transparency — Fhenix CCS 2025 Pattern</h3>
+  <p>
+    <strong>PrivaraAudit.sol</strong> implements selective transparency via FHE
+    aggregate metrics. An authorized regulator receives: total payout count,
+    currency distribution, and a Merkle root commitments over the entry set.
+    They receive nothing about any individual contractor, amount, or wallet address.
+    The Merkle root is computed in Rust and committed on-chain, enabling
+    third-party verification of the aggregate without revealing the set.
+  </p>
+</section>
+
+<section>
+  <h2>Why This Matters for Institutional Adoption</h2>
+  <p>
+    <strong>The tokenization wave is not waiting.</strong> JP Morgan's MONY fund
+    launched on Ethereum in December 2025. Tokenized US Treasuries crossed $10B
+    on-chain in February 2026. DTCC tokenized DTC-custodied Treasury securities
+    in December 2025. The infrastructure exists. The volume is arriving.
+  </p>
+  <div class="danger-callout">
+    <p>
+      The remaining barrier is not technical capacity. It is the exposure of
+      sensitive operational data — payroll figures, settlement amounts, voting
+      positions — on public ledgers visible to competitors, regulators, and
+      adversaries simultaneously. Privara is the compliance-grade privacy rail
+      that resolves this.
+    </p>
+  </div>
+  <p>
+    Three specific enterprise requirements that Privara satisfies that no
+    other buildathon submission addresses simultaneously:
+  </p>
+
+  <h3>1. Payroll Confidentiality with Audit Readiness</h3>
+  <p>
+    Organizations cannot publish contractor compensation on public blockchains.
+    Privara stores all payroll amounts as <code>euint128</code> on CoFHE — invisible
+    to validators, block explorers, and competitive intelligence. When a regulator
+    requires proof of compensation, an audit token generates a signed aggregate
+    report with Merkle commitment. The report proves total volume. It reveals nothing
+    about any individual.
+  </p>
+
+  <h3>2. Governance Without Coercion</h3>
+  <p>
+    DAO votes on public blockchains are vulnerable to last-minute herding — voters
+    can observe the running tally and conform to apparent majorities.
+    <strong>PrivaraGovernance.sol</strong> accumulates votes homomorphically.
+    No running tally is observable. No individual vote is decryptable. Only the
+    final aggregate is revealed after the voting window closes, by the admin using
+    a sealed permit.
+  </p>
+
+  <h3>3. Settlement Without Front-Running</h3>
+  <p>
+    <strong>PrivaraIntentQueue.sol</strong> queues disbursement intents in encrypted
+    form. MEV bots, validators, and network observers see only ciphertext in the
+    mempool. The AVS operator committee processes batches with scoped access —
+    sufficient to settle, insufficient to front-run. This mirrors the pattern
+    demonstrated by AlphaEngine for DeFi trading, applied here to B2B payroll.
+  </p>
+</section>
+
+<section>
+  <h2>Technical Specifications</h2>
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Technology</th><th>Privacy Guarantee</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Payroll amounts</td>
+        <td>euint128 on CoFHE + AES-256-GCM off-chain</td>
+        <td>Never visible on-chain or off-chain without permit</td>
+      </tr>
+      <tr>
+        <td>Vote values</td>
+        <td>euint8 homomorphic accumulation</td>
+        <td>Individual votes never decrypted — aggregate only after close</td>
+      </tr>
+      <tr>
+        <td>Intent queue</td>
+        <td>Encrypted FIFO + AVS batch processing</td>
+        <td>No plaintext in mempool, no front-running surface</td>
+      </tr>
+      <tr>
+        <td>Audit reports</td>
+        <td>SHA-256 Merkle tree + HMAC-signed aggregate</td>
+        <td>Set membership proof without element revelation</td>
+      </tr>
+      <tr>
+        <td>Settlement token</td>
+        <td>PrivaraUSD (FHERC20)</td>
+        <td>Balances encrypted on-chain, directional indicators only</td>
+      </tr>
+      <tr>
+        <td>Auth layer</td>
+        <td>JWT (HMAC-SHA256, org-scoped, 12hr)</td>
+        <td>Role-gated: admin / member / auditor</td>
+      </tr>
+      <tr>
+        <td>Password storage</td>
+        <td>bcrypt (cost 12)</td>
+        <td>OWASP-compliant</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Wave Roadmap</h2>
+  <div class="roadmap-item">
+    <div class="wave-badge">Wave 1</div>
+    <div class="wave-content">
+      <h4>Foundation — Confidential Payroll + Governance + Intent Queue</h4>
+      <p>PrivaraPayroll.sol, PrivaraGovernance.sol, PrivaraIntentQueue.sol,
+      PrivaraAudit.sol, PrivaraUSD (FHERC20), Rust backend, React dashboard,
+      Audit Portal. Live on Arbitrum Sepolia. <strong style="color:var(--accent)">Complete.</strong></p>
+    </div>
+  </div>
+  <div class="roadmap-item">
+    <div class="wave-badge">Wave 2</div>
+    <div class="wave-content">
+      <h4>Privacy-Preserving AI Inference</h4>
+      <p>Secure model inference on encrypted enterprise datasets via CoFHE.
+      Proof-of-concept: encrypted salary benchmarking — compute percentile
+      position within an industry dataset without revealing any individual salary.
+      Target: HR analytics, compensation intelligence, regulated ML.</p>
+    </div>
+  </div>
+  <div class="roadmap-item">
+    <div class="wave-badge">Wave 3</div>
+    <div class="wave-content">
+      <h4>RWA Compliance Layer</h4>
+      <p>Selective identity disclosure for tokenized asset participants.
+      Implements the JP Morgan KYC whitepaper pattern directly:
+      prove KYC-compliant identity to a verifier without revealing identity
+      to the counterparty or the network.
+      Target: institutional settlement, tokenized fund onboarding.</p>
+    </div>
+  </div>
+  <div class="roadmap-item">
+    <div class="wave-badge">Wave 4</div>
+    <div class="wave-content">
+      <h4>Encrypted Gaming Infrastructure</h4>
+      <p>Hidden player actions and provably fair outcomes using CoFHE randomness.
+      FHE-sealed game state: opponents see only public board, never private hand.
+      Target: on-chain poker, sealed-bid auctions, hidden-information strategy games.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Contracts Deployed</h2>
+  <table>
+    <thead>
+      <tr><th>Contract</th><th>Address</th><th>Explorer</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>PrivaraPayroll</td>
+        <td id="addr-payroll">—</td>
+        <td><a href="#" id="link-payroll">View ↗</a></td>
+      </tr>
+      <tr>
+        <td>PrivaraGovernance</td>
+        <td id="addr-gov">—</td>
+        <td><a href="#" id="link-gov">View ↗</a></td>
+      </tr>
+      <tr>
+        <td>PrivaraIntentQueue</td>
+        <td id="addr-intent">—</td>
+        <td><a href="#" id="link-intent">View ↗</a></td>
+      </tr>
+      <tr>
+        <td>PrivaraAudit</td>
+        <td id="addr-audit">—</td>
+        <td><a href="#" id="link-audit">View ↗</a></td>
+      </tr>
+      <tr>
+        <td>PrivaraUSD (FHERC20)</td>
+        <td id="addr-pusd">—</td>
+        <td><a href="#" id="link-pusd">View ↗</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <script>
+    // Populate from deployed_addresses.json at runtime
+    fetch('../deployed_addresses.json')
+      .then(r => r.json())
+      .then(d => {
+        const base = 'https://sepolia.arbiscan.io/address/';
+        const set = (id, linkId, addr) => {
+          if (!addr) return;
+          document.getElementById(id).textContent = addr.slice(0,6)+'...'+addr.slice(-4);
+          document.getElementById(linkId).href = base + addr;
+        };
+        set('addr-payroll',  'link-payroll',  d.payrollV2);
+        set('addr-gov',      'link-gov',      d.governance);
+        set('addr-intent',   'link-intent',   d.intentQueue);
+        set('addr-audit',    'link-audit',    d.audit);
+        set('addr-pusd',     'link-pusd',     d.pUSD);
+      })
+      .catch(() => {});
+  </script>
+</section>
+
+<footer>
+  <span>Privara — Confidential Infrastructure Layer — Wave 1, May 2026</span>
+  <div class="footer-links">
+    <a href="https://github.com/yourusername/privara">GitHub ↗</a>
+    <a href="https://privara.vercel.app">Live Demo ↗</a>
+    <a href="https://www.fhenix.io/manifesto">Fhenix Manifesto ↗</a>
+    <a href="https://app.akindo.io/wave-hacks/Nm2qjzEBgCqJD90W/">Akindo Submission ↗</a>
+  </div>
+</footer>
+
+</body>
+</html>
